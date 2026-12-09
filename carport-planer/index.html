@@ -64,6 +64,9 @@ button,input,select{font:inherit;color:inherit}
 .play{display:flex;gap:6px;align-items:center;padding:4px}
 .btn-play{background:#f0b52e;color:#1b1608;border:0;border-radius:6px;padding:8px 12px;font-weight:600;cursor:pointer;font-size:13px}
 .btn-play:hover{filter:brightness(1.06)}
+.btn-clean{background:rgba(255,255,255,.12);color:#eef2ef;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:7px 10px;font-weight:600;cursor:pointer;font-size:13px}
+.btn-clean[aria-pressed="true"]{background:#eef2ef;color:#18201d}
+.stage.clean .status{display:none}
 .chk-ov{display:flex;align-items:center;gap:5px;font-size:13px;padding:0 6px;color:#d9e0dc;cursor:pointer}
 .sun{display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:13px}
 .sun select{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:5px;color:#eef2ef;padding:3px 4px}
@@ -222,6 +225,7 @@ a{color:var(--accent)}
         <button class="btn-play" id="btnPlay">▶ Einparken zeigen</button>
         <label class="chk-ov"><input type="checkbox" id="ovTrail" checked> Fahrspur</label>
         <label class="chk-ov hide-m"><input type="checkbox" id="ovLabels" checked> Beschriftung</label>
+        <button class="btn-clean" id="btnClean" aria-pressed="false">Ohne Text</button>
       </div>
     </div>
     <div class="ov ov-bottom">
@@ -1492,6 +1496,7 @@ function diyAll(){const o=offer();for(const g in o.G)o.G[g].forEach(it=>{if(it.d
 $('#diyAll').addEventListener('click',()=>{diyAll();renderAll(false);});
 $('#diyNone').addEventListener('click',()=>{S.diy={};renderAll(false);});
 $('#ovTrail').addEventListener('change',()=>buildCars());
+$('#btnClean').addEventListener('click',()=>{const on=$('#btnClean').getAttribute('aria-pressed')!=='true';$('#btnClean').setAttribute('aria-pressed',on);$('#btnClean').textContent=on?'Mit Text':'Ohne Text';$('#ovLabels').checked=!on;$('#ovTrail').checked=!on;stage.classList.toggle('clean',on);buildCars();});
 $('#season').addEventListener('change',updateSun); $('#sunTime').addEventListener('input',updateSun);
 $('#btnPlay').addEventListener('click',()=>{if(!SIM)return;if(anim){anim=null;$('#btnPlay').textContent='▶ Einparken zeigen';placeCar(carMove,SIM.path[SIM.path.length-1]);return;}anim={s:0};$('#btnPlay').textContent='■ Stopp';});
 function showStep(n){$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.step===String(n)));$$('section.step').forEach(s=>s.hidden=s.dataset.step!==String(n));}
