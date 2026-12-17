@@ -45,7 +45,7 @@ unter Einstellungen → Akku.
 
 Fester Download-Link zur neuesten Version (immer dieselbe Adresse):
 
-https://github.com/DerSchranner1/Test-Projekt-/releases/download/laermwaechter-latest/Laermwaechter.apk
+https://github.com/Hiaselabs/Test-Projekt-/releases/download/laermwaechter-latest/Laermwaechter.apk
 
 Auf dem Telefon öffnen und die Installation aus unbekannter Quelle erlauben. Der Workflow „Build“
 baut bei jedem Push eine neue APK und ersetzt die Datei hinter dem Link. Neue Versionen lassen
